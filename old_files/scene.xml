@@ -1,0 +1,237 @@
+<mujoco model="AgileBot">
+  <compiler angle="radian" meshdir="meshes" autolimits="true"/>
+  <option timestep="0.002" gravity="0 0 -9.81" integrator="implicitfast" cone="elliptic"/>
+  <statistic center="-0.15 0 0.85" extent="1.2"/>
+
+  <visual>
+    <headlight diffuse="0.78 0.78 0.78" ambient="0.42 0.42 0.42" specular="0.28 0.28 0.28"/>
+    <global offwidth="1920" offheight="1200" azimuth="135" elevation="-25"/>
+    <quality shadowsize="4096"/>
+  </visual>
+
+  <default>
+    <joint damping="2.0" armature="0.03" frictionloss="0.05"/>
+    <geom condim="4" friction="1.1 0.01 0.001" solref="0.006 1" solimp="0.95 0.99 0.001"/>
+    <motor ctrllimited="true"/>
+    <default class="arm"><geom contype="1" conaffinity="0"/></default>
+    <default class="deco"><geom contype="0" conaffinity="0" mass="0.001"/></default>
+  </default>
+
+  <asset>
+    <texture name="sky_tex" type="skybox" builtin="gradient" rgb1="0.60 0.64 0.69" rgb2="0.93 0.94 0.96" width="512" height="512"/>
+    <texture name="floor_tex" type="2d" builtin="checker" width="512" height="512" rgb1="0.20 0.22 0.25" rgb2="0.26 0.28 0.31"/>
+    <!-- floor: пол рабочего места -->
+    <material name="floor_mat" texture="floor_tex" texrepeat="5 5" reflectance="0.12"/>
+    <!-- robot_dark: тёмные корпуса суставов и звеньев -->
+    <material name="robot_dark" rgba="0.055 0.070 0.090 1" specular="0.55" shininess="0.45" metallic="0.35" roughness="0.32"/>
+    <!-- robot_light: серебристые трубы звеньев -->
+    <material name="robot_light" rgba="0.48 0.52 0.56 1" specular="0.75" shininess="0.55" metallic="0.80" roughness="0.24"/>
+    <!-- joint_mat: тёмно-синий (navy) корпус сустава -->
+    <material name="joint_mat" rgba="0.085 0.115 0.190 1" specular="0.65" shininess="0.6" metallic="0.25" roughness="0.28"/>
+    <!-- accent_green: лима зелёный акцент (кольца, пояски, наклейка) -->
+    <material name="accent_green" rgba="0.40 0.68 0.16 1" specular="0.45" shininess="0.4" emission="0.0" roughness="0.35"/>
+    <!-- green_mat: рабочая поверхность стола -->
+    <material name="green_mat" rgba="0.10 0.34 0.19 1" specular="0.25" shininess="0.25"/>
+    <!-- orange_mat: оранжевый кубик -->
+    <material name="orange_mat" rgba="0.98 0.34 0.045 1" specular="0.35" shininess="0.3"/>
+    <!-- blue_mat: синяя бутылка -->
+    <material name="blue_mat" rgba="0.025 0.20 0.72 1" specular="0.55" shininess="0.5"/>
+    <!-- rubber_mat: губки захвата -->
+    <material name="rubber_mat" rgba="0.025 0.030 0.038 1" specular="0.12" shininess="0.15"/>
+    <!-- metal_mat: металлические накладки/кольца/пояски -->
+    <material name="metal_mat" rgba="0.52 0.56 0.60 1" specular="0.8" shininess="0.7" metallic="0.9" roughness="0.22"/>
+    <!-- table_mat: корпус стола -->
+    <material name="table_mat" rgba="0.19 0.22 0.26 1" specular="0.35" shininess="0.3"/>
+  </asset>
+
+  <worldbody>
+    <!-- 2 больших осветителя студии -->
+    <light pos="0 -2 3.5" dir="0 0 -1" diffuse="0.85 0.85 0.85"/>
+    <light pos="2 1 3" dir="-1 -1 -2" diffuse="0.45 0.45 0.45"/>
+    <!-- camera workcell: вид со стороны за базой, поле зрения 42° -->
+    <camera name="workcell" pos="-1.30 -1.05 1.75" xyaxes="0.690 -0.723 0 0.337 0.321 0.884" fovy="42"/>
+
+    <!-- рабочий пол: физический граница области проведения -->
+    <geom name="floor" type="plane" size="3 3 0.1" material="floor_mat"/>
+
+    <!-- ============ стол ============
+         table_top: заготовка столешницы (статическая), верх в z=0.73;
+         work_surface: зелёная рабочая поверхность, верх в z=0.736;
+         rails + legs: окантовка и 4 опоры (статические). -->
+    <body name="table" pos="0 0 0.36">
+      <geom name="table_top" type="box" pos="0 0 0.335" size="0.85 0.65 0.035" material="table_mat" mass="70"/>
+      <geom name="work_surface" type="box" pos="0 0 0.372" size="0.82 0.62 0.004" material="green_mat" mass="0.2"/>
+      <geom type="box" pos="0 0.635 0.34" size="0.85 0.012 0.012" material="metal_mat" mass="0.2"/>
+      <geom type="box" pos="0 -0.635 0.34" size="0.85 0.012 0.012" material="metal_mat" mass="0.2"/>
+      <geom type="box" pos="0.835 0 0.34" size="0.012 0.62 0.012" material="metal_mat" mass="0.2"/>
+      <geom type="box" pos="-0.835 0 0.34" size="0.012 0.62 0.012" material="metal_mat" mass="0.2"/>
+      <geom type="box" pos="0.73 0.53 -0.03" size="0.045 0.045 0.33" material="table_mat" mass="5"/>
+      <geom type="box" pos="-0.73 0.53 -0.03" size="0.045 0.045 0.33" material="table_mat" mass="5"/>
+      <geom type="box" pos="0.73 -0.53 -0.03" size="0.045 0.045 0.33" material="table_mat" mass="5"/>
+      <geom type="box" pos="-0.73 -0.53 -0.03" size="0.045 0.045 0.33" material="table_mat" mass="5"/>
+    </body>
+
+    <!-- ============================ МАНИПУЛЯТОР ============================
+         База стоит на верхней кромке столешницы (z=0.736).
+         Динамические части (arm) взаимодействуют со столом и объектами.
+         ============================================================== -->
+    <body name="base" pos="-0.48 0 0.736">
+      <!-- основание: футинг + юбка + стальной поясок + зелёное кольцо + воротник -->
+      <geom type="cylinder" fromto="0 0 0 0 0 0.014" size="0.140" material="robot_dark" mass="4.0"/>
+      <geom type="cylinder" fromto="0 0 0.014 0 0 0.075" size="0.128" material="robot_dark" mass="4.6"/>
+      <geom type="cylinder" fromto="0 0 0.075 0 0 0.085" size="0.120" material="robot_dark" mass="0.6"/>
+      <geom type="cylinder" fromto="0 0 0.085 0 0 0.092" size="0.113" material="metal_mat" mass="0.4"/>
+      <geom type="cylinder" fromto="0 0 0.092 0 0 0.095" size="0.111" material="accent_green" class="deco"/>
+      <geom type="cylinder" fromto="0 0 0.095 0 0 0.110" size="0.100" material="robot_light" mass="0.4"/>
+
+      <!-- link1: разворотная башенка (joint1, вертикальная ось) -->
+      <body name="link1" pos="0 0 0.11">
+        <joint name="joint1" type="hinge" axis="0 0 1" range="-2.967 2.967"/>
+        <geom type="cylinder" fromto="0 0 0 0 0 0.058" size="0.086" material="robot_dark" mass="1.6" class="arm"/>
+        <geom type="cylinder" fromto="0 0 0.050 0 0 0.054" size="0.088" material="metal_mat" class="deco"/>
+        <geom type="cylinder" fromto="0 0 0.054 0 0 0.057" size="0.088" material="accent_green" class="deco"/>
+        <!-- колонна до плеча -->
+        <geom type="cylinder" fromto="0 0 0.058 0 0 0.155" size="0.073" material="robot_dark" mass="1.2" class="arm"/>
+        <geom type="cylinder" fromto="0 0 0.058 0 0 0.064" size="0.081" material="robot_dark" class="deco"/>
+
+        <!-- link2: сустав 2 (joint2) -->
+        <body name="link2" pos="0 0 0.16">
+          <joint name="joint2" type="hinge" axis="0 1 0" range="-1.745 1.745"/>
+          <!-- корпус широкого сустава -->
+          <geom type="cylinder" fromto="0 -0.075 0 0 0.075 0" size="0.084" material="joint_mat" mass="2.2" class="arm"/>
+          <!-- серебристые торцевые диски по обе стороны сустава с зелёными ободами -->
+          <geom type="cylinder" fromto="0 0.0755 0 0 0.0775 0" size="0.080" material="accent_green" class="deco"/>
+          <geom type="cylinder" fromto="0 -0.0775 0 0 -0.0755 0" size="0.080" material="accent_green" class="deco"/>
+          <geom type="cylinder" fromto="0 0.0775 0 0 0.0915 0" size="0.070" material="robot_light" class="deco"/>
+          <geom type="cylinder" fromto="0 -0.0915 0 0 -0.0775 0" size="0.070" material="robot_light" class="deco"/>
+          <!-- гравированное кольцо на серебре -->
+          <geom type="cylinder" fromto="0 0.0915 0 0 0.0921 0" size="0.040" material="robot_dark" class="deco"/>
+          <geom type="cylinder" fromto="0 -0.0921 0 0 -0.0915 0" size="0.040" material="robot_dark" class="deco"/>
+          <geom type="cylinder" fromto="0 0.0921 0 0 0.0926 0" size="0.0385" material="robot_light" class="deco"/>
+          <geom type="cylinder" fromto="0 -0.0926 0 0 -0.0921 0" size="0.0385" material="robot_light" class="deco"/>
+          <!-- верхнее плечо: серебристая труба с чёрной линией стыка -->
+          <geom type="capsule" fromto="0 0.06 0.015 0 0.06 0.410" size="0.054" material="robot_light" mass="1.5" class="arm"/>
+          <geom type="cylinder" fromto="0 0.06 0.205 0 0.06 0.211" size="0.0565" material="robot_dark" class="deco"/>
+
+          <!-- link3: сустав 3 (joint3) -->
+          <body name="link3" pos="0 0.12 0.425">
+            <joint name="joint3" type="hinge" axis="0 1 0" range="-2.618 2.618"/>
+            <!-- корпус сустава -->
+            <geom type="cylinder" fromto="0 -0.080 0 0 0.050 0" size="0.074" material="joint_mat" mass="1.1" class="arm"/>
+            <geom type="cylinder" fromto="0 0.0505 0 0 0.0525 0" size="0.070" material="accent_green" class="deco"/>
+            <geom type="cylinder" fromto="0 0.0525 0 0 0.0665 0" size="0.060" material="robot_light" class="deco"/>
+            <geom type="cylinder" fromto="0 0.0665 0 0 0.0671 0" size="0.036" material="robot_dark" class="deco"/>
+            <geom type="cylinder" fromto="0 0.0671 0 0 0.0676 0" size="0.0345" material="robot_light" class="deco"/>
+            <!-- локоть: корпус + серебристая накладка -->
+            <geom type="capsule" fromto="0 -0.055 0.010 0 -0.055 0.380" size="0.045" material="robot_light" mass="0.9" class="arm"/>
+            <geom type="cylinder" fromto="0 -0.055 0.190 0 -0.055 0.196" size="0.0475" material="robot_dark" class="deco"/>
+
+            <!-- link4: сустав 4 (joint4) -->
+            <body name="link4" pos="0 -0.11 0.392">
+              <joint name="joint4" type="hinge" axis="0 1 0" range="-3.1416 3.1416"/>
+              <!-- корпус сустава -->
+              <geom type="cylinder" fromto="0 -0.030 0 0 0.085 0" size="0.051" material="joint_mat" mass="0.6" class="arm"/>
+              <geom type="cylinder" fromto="0 -0.0315 0 0 -0.0300 0" size="0.047" material="accent_green" class="deco"/>
+              <geom type="cylinder" fromto="0 -0.0435 0 0 -0.0315 0" size="0.043" material="robot_light" class="deco"/>
+              <geom type="cylinder" fromto="0 -0.0443 0 0 -0.0437 0" size="0.027" material="robot_dark" class="deco"/>
+              <geom type="cylinder" fromto="0 -0.0447 0 0 -0.0443 0" size="0.0255" material="robot_light" class="deco"/>
+              <!-- соединительный винт, ведущий в кисть -->
+              <geom type="capsule" fromto="0 0.085 0 0 0.118 0" size="0.041" material="robot_dark" mass="0.3" class="arm"/>
+
+              <!-- link5: сустав 5 (joint5) -->
+              <body name="link5" pos="0 0.12 0">
+                <joint name="joint5" type="hinge" axis="1 0 0" range="-3.054 3.054"/>
+                <geom type="cylinder" fromto="-0.045 0 0 0.100 0 0" size="0.048" material="joint_mat" mass="0.45" class="arm"/>
+                <geom type="cylinder" fromto="-0.0465 0 0 -0.0450 0 0" size="0.044" material="accent_green" class="deco"/>
+                <geom type="cylinder" fromto="-0.0585 0 0 -0.0465 0 0" size="0.040" material="robot_light" class="deco"/>
+                <geom type="cylinder" fromto="-0.0591 0 0 -0.0585 0 0" size="0.025" material="robot_dark" class="deco"/>
+                <geom type="cylinder" fromto="-0.0595 0 0 -0.0591 0 0" size="0.0235" material="robot_light" class="deco"/>
+
+                <!-- link6: сустав 6 + кисть (joint6, ось инструмента) -->
+                <body name="link6" pos="0.10 0 0" euler="-1.5708 0 0">
+                  <joint name="joint6" type="hinge" axis="0 0 1" range="-6.283 6.283"/>
+                  <!-- фланец сустава -->
+                  <geom type="cylinder" fromto="0 0 -0.050 0 0 0.030" size="0.045" material="joint_mat" mass="0.30" class="arm"/>
+                  <geom type="cylinder" fromto="0 0 -0.052 0 0 -0.050" size="0.042" material="accent_green" class="deco"/>
+                  <!-- труба по стали -->
+                  <geom type="cylinder" fromto="0 0 0.030 0 0 0.050" size="0.041" material="metal_mat" mass="0.12" class="arm"/>
+
+                  <!-- инструмент -->
+                  <body name="tool" pos="0 0 0.05">
+                    <geom name="tool_flange" type="cylinder" fromto="0 0 -0.020 0 0 0.002" size="0.041" material="metal_mat" mass="0.10" class="arm"/>
+                    <!-- кисть: компактный промышленный захват -->
+                    <body name="gripper_body" pos="0 0 0.030">
+                      <site name="tcp" pos="0 0 0.055" size="0.005" rgba="0 0 0 0"/>
+                      <geom type="box" size="0.048 0.036 0.030" material="robot_dark" mass="0.35" class="arm"/>
+                      <geom type="box" pos="0 0 0.031" size="0.040 0.030 0.002" material="metal_mat" class="deco"/>
+                      <geom type="box" pos="0 -0.0365 0" size="0.020 0.0012 0.018" material="accent_green" class="deco"/>
+                      <!-- левый палец: slide вдоль +X, грубый механизм захвата -->
+                      <body name="left_finger" pos="0.034 0 0.060">
+                        <joint name="left_finger_joint" type="slide" axis="1 0 0" range="0 0.035" damping="1"/>
+                        <geom type="box" size="0.008 0.020 0.030" material="robot_dark" mass="0.08" class="arm"/>
+                        <geom type="box" pos="-0.007 0 0" size="0.003 0.018 0.024" material="rubber_mat" mass="0.03" class="arm" friction="1.5 0.02 0.002"/>
+                      </body>
+                      <!-- правый палец: симметричный, slide вдоль -X -->
+                      <body name="right_finger" pos="-0.034 0 0.060">
+                        <joint name="right_finger_joint" type="slide" axis="-1 0 0" range="0 0.035" damping="1"/>
+                        <geom type="box" size="0.008 0.020 0.030" material="robot_dark" mass="0.08" class="arm"/>
+                        <geom type="box" pos="0.007 0 0" size="0.003 0.018 0.024" material="rubber_mat" mass="0.03" class="arm" friction="1.5 0.02 0.002"/>
+                      </body>
+                    </body>
+                  </body>
+                </body>
+              </body>
+            </body>
+          </body>
+        </body>
+      </body>
+    </body>
+
+    <!-- ============ объекты (динамические) ============
+         bottle: верх на 0.811 (синяя, масса 0.22);
+         cube: верх на 0.776 (оранжевый, масса 0.18);
+         box_B: статическая, дно на 0.736, горизонтальные стены
+                из-за частичного перекрытия кубика (80 мм). -->
+    <body name="bottle" pos="0.18 -0.18 0.811">
+      <freejoint name="bottle_free"/>
+      <geom type="cylinder" size="0.035 0.075" material="blue_mat" mass="0.22"/>
+      <geom type="cylinder" pos="0 0 0.085" size="0.014 0.012" rgba="0.8 0.85 0.9 1" mass="0.02"/>
+    </body>
+    <body name="cube" pos="0.28 0.12 0.776">
+      <freejoint name="cube_free"/>
+      <geom type="box" size="0.04 0.04 0.04" material="orange_mat" mass="0.18"/>
+    </body>
+    <body name="box_B" pos="0.48 -0.12 0.748">
+      <geom type="box" size="0.11 0.10 0.012" rgba="0.75 0.75 0.78 1" mass="0.4"/>
+      <geom type="box" pos="0 0.09 0.045" size="0.11 0.012 0.045" rgba="0.75 0.75 0.78 1" mass="0.1"/>
+      <geom type="box" pos="0 -0.09 0.045" size="0.11 0.012 0.045" rgba="0.75 0.75 0.78 1" mass="0.1"/>
+      <geom type="box" pos="0.10 0 0.045" size="0.012 0.08 0.045" rgba="0.75 0.75 0.78 1" mass="0.1"/>
+      <geom type="box" pos="-0.10 0 0.045" size="0.012 0.08 0.045" rgba="0.75 0.75 0.78 1" mass="0.1"/>
+    </body>
+  </worldbody>
+
+  <!-- ===================== приводы =====================
+       a1..a6: сервоприводы на сустанах 1..6;
+               kp/kv подобраны под ~21 кг руки (~3 кг полезной нагрузки);
+       grip_left/grip_right: захват (friction 1.5 — резина губок). -->
+  <actuator>
+    <position name="a1" joint="joint1" kp="1200" kv="40" ctrlrange="-2.967 2.967"/>
+    <position name="a2" joint="joint2" kp="2200" kv="200" ctrlrange="-1.745 1.745"/>
+    <position name="a3" joint="joint3" kp="1600" kv="120" ctrlrange="-2.618 2.618"/>
+    <position name="a4" joint="joint4" kp="500" kv="20" ctrlrange="-3.1416 3.1416"/>
+    <position name="a5" joint="joint5" kp="350" kv="10" ctrlrange="-3.054 3.054"/>
+    <position name="a6" joint="joint6" kp="250" kv="5" ctrlrange="-6.283 6.283"/>
+    <position name="grip_left" joint="left_finger_joint" kp="600" kv="12" ctrlrange="0 0.035"/>
+    <position name="grip_right" joint="right_finger_joint" kp="600" kv="12" ctrlrange="0 0.035"/>
+  </actuator>
+
+  <!-- ===================== keyframe home =====================
+       Домашняя поза: инструмент вертикально, TCP в точке (0.120, 0.000, 0.902)
+       (0.166 м над рабочей поверхностью), кубик/бутылка в покое на столе,
+       захват открыт (0.03). Применяется: mj_resetDataKeyframe / Backspace в viewer. -->
+  <keyframe>
+    <key name="home"
+         qpos="-0.218166 0.628319 1.867502 -2.495821 -1.570796 0 0.03 0.03 0.18 -0.18 0.811 1 0 0 0 0.28 0.12 0.776 1 0 0 0"
+         ctrl="-0.218166 0.628319 1.867502 -2.495821 -1.570796 0 0.03 0.03"/>
+  </keyframe>
+</mujoco>
