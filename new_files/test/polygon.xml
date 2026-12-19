@@ -1,0 +1,26 @@
+<mujoco model="AgileBot">
+
+    <option gravity="0 0 -9.81"/>
+
+    <worldbody>
+
+        <!-- Пол -->
+        <geom
+            name="floor"
+            type="plane"
+            size="2 2 0.1"
+            rgba="0.65 0.65 0.65 1"
+        />
+
+        <!-- Задняя стена -->
+        <geom
+            name="wall_back"
+            type="box"
+            size="1 0.05 0.2"
+            pos="0 1 0.2"
+            rgba="0.3 0.3 0.35 1"
+        />
+
+    </worldbody>
+
+</mujoco>

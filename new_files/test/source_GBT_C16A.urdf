@@ -1,0 +1,395 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- This URDF was automatically created by SolidWorks to URDF Exporter! Originally created by Stephen Brawner (brawner@gmail.com) 
+     Commit Version: 1.6.0-1-g15f4949  Build Version: 1.6.7594.29634
+     For more information, please see http://wiki.ros.org/sw_urdf_exporter -->
+<robot
+  name="GBT_C16A_URDF">
+  <link
+    name="base_link">
+    <inertial>
+      <origin
+        xyz="1.33301360146722E-06 -0.00616408830371303 0.0516815599396511"
+        rpy="0 0 0" />
+      <mass
+        value="13.8420238188937" />
+      <inertia
+        ixx="0.0402209002946215"
+        ixy="1.33023985236199E-05"
+        ixz="-7.5728592175057E-07"
+        iyy="0.0320808729564654"
+        iyz="0.000589928926648181"
+        izz="0.0593524877670578" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://GBT_C16A_URDF/meshes/visual/c16a_base.dae" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="1 1 1 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://GBT_C16A_URDF/meshes/collision/c16a_base.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <link
+    name="link1">
+    <inertial>
+      <origin
+        xyz="-4.71267874760478E-05 0.0057888896498076 0.10293432736084"
+        rpy="0 0 0" />
+      <mass
+        value="31.1501990144652" />
+      <inertia
+        ixx="0.154836982001998"
+        ixy="5.762941462276E-05"
+        ixz="1.01751815070728E-07"
+        iyy="0.149492778870936"
+        iyz="0.000121771535896935"
+        izz="0.0979860661669849" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://GBT_C16A_URDF/meshes/visual/c16a_1.dae" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="1 1 1 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://GBT_C16A_URDF/meshes/collision/c16a_1.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="joint1"
+    type="revolute">
+    <origin
+      xyz="0 0 0.094"
+      rpy="0 0 0" />
+    <parent
+      link="base_link" />
+    <child
+      link="link1" />
+    <axis
+      xyz="0 0 1" />
+    <limit
+      lower="-6.283185307179"
+      upper="6.283185307179"
+      effort="100"
+      velocity="1" />
+  </joint>
+  <link
+    name="link2">
+    <inertial>
+      <origin
+        xyz="0.195486783957097 1.35127910679544E-05 0.102928960009867"
+        rpy="0 0 0" />
+      <mass
+        value="77.3799588228002" />
+      <inertia
+        ixx="0.258537864361677"
+        ixy="0.000340011020527351"
+        ixz="-0.00642832949026279"
+        iyy="2.98579493520843"
+        iyz="3.75616744324944E-05"
+        izz="2.90555358847153" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://GBT_C16A_URDF/meshes/visual/c16a_2.dae" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="1 1 1 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://GBT_C16A_URDF/meshes/collision/c16a_2.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="joint2"
+    type="revolute">
+    <origin
+      xyz="0 0.082 0.102"
+      rpy="-1.5708 0 0" />
+    <parent
+      link="link1" />
+    <child
+      link="link2" />
+    <axis
+      xyz="0 0 -1" />
+    <limit
+      lower="-1.483529864195"
+      upper="4.625122517784"
+      effort="100"
+      velocity="1" />
+  </joint>
+  <link
+    name="link3">
+    <inertial>
+      <origin
+        xyz="-0.178416784377752 3.57162691924651E-06 0.060338121448731"
+        rpy="0 0 0" />
+      <mass
+        value="31.0838905830824" />
+      <inertia
+        ixx="0.051261740846832"
+        ixy="1.64560898355033E-05"
+        ixz="0.021314063622931"
+        iyy="0.671544701475308"
+        iyz="-2.20352566173481E-06"
+        izz="0.660420893373503" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://GBT_C16A_URDF/meshes/visual/c16a_3.dae" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="1 1 1 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://GBT_C16A_URDF/meshes/collision/c16a_3.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="joint3"
+    type="revolute">
+    <origin
+      xyz="0.48 0 0.018"
+      rpy="-3.1416 0 3.1416" />
+    <parent
+      link="link2" />
+    <child
+      link="link3" />
+    <axis
+      xyz="0 0 1" />
+    <limit
+      lower="-2.879793265790"
+      upper="2.879793265790"
+      effort="100"
+      velocity="1" />
+  </joint>
+  <link
+    name="link4">
+    <inertial>
+      <origin
+        xyz="6.50176670324853E-06 2.84501828613226E-05 0.0515242101702979"
+        rpy="0 0 0" />
+      <mass
+        value="8.31372682014782" />
+      <inertia
+        ixx="0.0191355192345629"
+        ixy="1.55540435454683E-07"
+        ixz="3.17241145505299E-07"
+        iyy="0.0100182469096591"
+        iyz="-1.11547225614069E-05"
+        izz="0.0179431883590845" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://GBT_C16A_URDF/meshes/visual/c16a_4.dae" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="1 1 1 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://GBT_C16A_URDF/meshes/collision/c16a_4.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="joint4"
+    type="revolute">
+    <origin
+      xyz="-0.37 0 -0.0098"
+      rpy="-3.1416 0 3.1416" />
+    <parent
+      link="link3" />
+    <child
+      link="link4" />
+    <axis
+      xyz="0 0 -1" />
+    <limit
+      lower="-1.483529864195"
+      upper="4.625122517784"
+      effort="100"
+      velocity="0" />
+  </joint>
+  <link
+    name="link5">
+    <inertial>
+      <origin
+        xyz="-6.92495234433377E-06 -3.1252560565298E-06 -0.0515254760378946"
+        rpy="0 0 0" />
+      <mass
+        value="8.3160322765612" />
+      <inertia
+        ixx="0.0191572064909686"
+        ixy="-2.8320293401359E-07"
+        ixz="4.27186848686796E-07"
+        iyy="0.0100128626777276"
+        iyz="9.07663155425601E-06"
+        izz="0.017964291723577" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://GBT_C16A_URDF/meshes/visual/c16a_5.dae" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="1 1 1 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://GBT_C16A_URDF/meshes/collision/c16a_5.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="joint5"
+    type="revolute">
+    <origin
+      xyz="0 0.0738 0.057"
+      rpy="1.5708 0 0" />
+    <parent
+      link="link4" />
+    <child
+      link="link5" />
+    <axis
+      xyz="0 0 -1" />
+    <limit
+      lower="-6.283185307179"
+      upper="6.283185307179"
+      effort="100"
+      velocity="1" />
+  </joint>
+  <link
+    name="link6">
+    <inertial>
+      <origin
+        xyz="1.44604180851715E-08 0.000134230776969571 0.0189327850855688"
+        rpy="0 0 0" />
+      <mass
+        value="1.92416514196933" />
+      <inertia
+        ixx="0.00120427681943017"
+        ixy="1.95743889305468E-09"
+        ixz="1.77375460507358E-09"
+        iyy="0.00121783787068554"
+        iyz="1.15549591269221E-06"
+        izz="0.00191743883679376" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://GBT_C16A_URDF/meshes/visual/c16a_6.dae" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="1 1 1 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://GBT_C16A_URDF/meshes/collision/c16a_6.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="joint6"
+    type="revolute">
+    <origin
+      xyz="0 0.0738 -0.057"
+      rpy="-1.5708 0 0" />
+    <parent
+      link="link5" />
+    <child
+      link="link6" />
+    <axis
+      xyz="0 0 1" />
+    <limit
+      lower="-6.283185307179"
+      upper="6.283185307179"
+      effort="100"
+      velocity="1" />
+  </joint>
+</robot>

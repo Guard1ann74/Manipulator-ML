@@ -1,0 +1,148 @@
+<?xml version='1.0' encoding='utf-8'?>
+<mujoco model="GBT_C16A">
+  <compiler angle="radian" meshdir="meshes" autolimits="true" />
+  <option timestep="0.002" gravity="0 0 -9.81" integrator="implicitfast" />
+  <visual>
+    <global offwidth="1600" offheight="1000" />
+  </visual>
+  <asset>
+    <mesh name="c16a_1" file="c16a_1.STL" />
+    <mesh name="c16a_2" file="c16a_2.STL" />
+    <mesh name="c16a_3" file="c16a_3.STL" />
+    <mesh name="c16a_4" file="c16a_4.STL" />
+    <mesh name="c16a_5" file="c16a_5.STL" />
+    <mesh name="c16a_6" file="c16a_6.STL" />
+    <mesh name="c16a_base" file="c16a_base.STL" />
+    <mesh name="gripper_housing_surf" file="gripper/housing_surf.STL" scale="0.001 0.001 0.001" />
+    <mesh name="gripper_bracket_surf" file="gripper/bracket_surf.STL" scale="0.001 0.001 0.001" />
+    <mesh name="gripper_base_00" file="gripper/base_00.STL" scale="0.001 0.001 0.001" />
+    <mesh name="gripper_base_01" file="gripper/base_01.STL" scale="0.001 0.001 0.001" />
+    <mesh name="gripper_base_22" file="gripper/base_22.STL" scale="0.001 0.001 0.001" />
+    <mesh name="gripper_base_23" file="gripper/base_23.STL" scale="0.001 0.001 0.001" />
+    <mesh name="gripper_base_24" file="gripper/base_24.STL" scale="0.001 0.001 0.001" />
+    <mesh name="gripper_base_25" file="gripper/base_25.STL" scale="0.001 0.001 0.001" />
+    <mesh name="gripper_left_02" file="gripper/left_02.STL" scale="0.001 0.001 0.001" />
+    <mesh name="gripper_left_03" file="gripper/left_03.STL" scale="0.001 0.001 0.001" />
+    <mesh name="gripper_left_04" file="gripper/left_04.STL" scale="0.001 0.001 0.001" />
+    <mesh name="gripper_left_05" file="gripper/left_05.STL" scale="0.001 0.001 0.001" />
+    <mesh name="gripper_left_06" file="gripper/left_06.STL" scale="0.001 0.001 0.001" />
+    <mesh name="gripper_left_07" file="gripper/left_07.STL" scale="0.001 0.001 0.001" />
+    <mesh name="gripper_left_08" file="gripper/left_08.STL" scale="0.001 0.001 0.001" />
+    <mesh name="gripper_left_16" file="gripper/left_16.STL" scale="0.001 0.001 0.001" />
+    <mesh name="gripper_left_20" file="gripper/left_20.STL" scale="0.001 0.001 0.001" />
+    <mesh name="gripper_left_21" file="gripper/left_21.STL" scale="0.001 0.001 0.001" />
+    <mesh name="gripper_left_26" file="gripper/left_26.STL" scale="0.001 0.001 0.001" />
+    <mesh name="gripper_left_27" file="gripper/left_27.STL" scale="0.001 0.001 0.001" />
+    <mesh name="gripper_right_09" file="gripper/right_09.STL" scale="0.001 0.001 0.001" />
+    <mesh name="gripper_right_10" file="gripper/right_10.STL" scale="0.001 0.001 0.001" />
+    <mesh name="gripper_right_11" file="gripper/right_11.STL" scale="0.001 0.001 0.001" />
+    <mesh name="gripper_right_12" file="gripper/right_12.STL" scale="0.001 0.001 0.001" />
+    <mesh name="gripper_right_13" file="gripper/right_13.STL" scale="0.001 0.001 0.001" />
+    <mesh name="gripper_right_14" file="gripper/right_14.STL" scale="0.001 0.001 0.001" />
+    <mesh name="gripper_right_15" file="gripper/right_15.STL" scale="0.001 0.001 0.001" />
+    <mesh name="gripper_right_17" file="gripper/right_17.STL" scale="0.001 0.001 0.001" />
+    <mesh name="gripper_right_18" file="gripper/right_18.STL" scale="0.001 0.001 0.001" />
+    <mesh name="gripper_right_19" file="gripper/right_19.STL" scale="0.001 0.001 0.001" />
+    <mesh name="gripper_right_28" file="gripper/right_28.STL" scale="0.001 0.001 0.001" />
+    <mesh name="gripper_right_29" file="gripper/right_29.STL" scale="0.001 0.001 0.001" />
+  </asset>
+  <worldbody>
+    <light pos="1 -1 2.5" dir="-0.3 0.3 -1" diffuse="0.8 0.8 0.8" />
+    <light pos="-1 1 2" dir="0.3 -0.3 -1" diffuse="0.45 0.45 0.45" />
+    <camera name="overview" pos="1.8 -2.4 1.8" xyaxes="0.8 0.6 0 -0.25 0.33 0.91" fovy="45" />
+    <geom name="floor" type="plane" size="3 3 0.1" pos="0 0 -0.002" rgba="0.28 0.30 0.33 1" />
+    <body name="base_link">
+      <geom name="base_link_mesh" type="mesh" mesh="c16a_base" rgba="0.72 0.75 0.79 1" contype="1" conaffinity="1" />
+      <body name="link1" pos="0 0 0.094" euler="0 0 0">
+        <inertial pos="-4.7126787476e-05 0.00578888964981 0.102934327361" mass="31.1501990145" fullinertia="0.154836982002 0.149492778871 0.097986066167 5.76294146228e-05 1.01751815071e-07 0.000121771535897" />
+        <geom name="link1_mesh" type="mesh" mesh="c16a_1" rgba="0.72 0.75 0.79 1" contype="1" conaffinity="1" />
+        <joint name="joint1" type="hinge" axis="0 0 1" damping="5" armature="0.05" frictionloss="4" range="-6.283185307179 6.283185307179" limited="true" />
+        <body name="link2" pos="0 0.082 0.102" euler="-1.5708 0 0">
+          <inertial pos="0.195486783957 1.3512791068e-05 0.10292896001" mass="77.3799588228" fullinertia="0.258537864362 2.98579493521 2.90555358847 0.000340011020527 -0.00642832949026 3.75616744325e-05" />
+          <geom name="link2_mesh" type="mesh" mesh="c16a_2" rgba="0.72 0.75 0.79 1" contype="1" conaffinity="1" />
+          <joint name="joint2" type="hinge" axis="0 0 -1" damping="5" armature="0.05" frictionloss="4" range="-1.483529864195 4.625122517784" limited="true" />
+          <body name="link3" pos="0.48 0 0.018" euler="-3.1416 0 3.1416">
+            <inertial pos="-0.178416784378 3.57162691925e-06 0.0603381214487" mass="31.0838905831" fullinertia="0.0512617408468 0.671544701475 0.660420893374 1.64560898355e-05 0.0213140636229 -2.20352566173e-06" />
+            <geom name="link3_mesh" type="mesh" mesh="c16a_3" rgba="0.72 0.75 0.79 1" contype="1" conaffinity="1" />
+            <joint name="joint3" type="hinge" axis="0 0 1" damping="5" armature="0.05" frictionloss="4" range="-2.879793265790 2.879793265790" limited="true" />
+            <body name="link4" pos="-0.37 0 -0.0098" euler="-3.1416 0 3.1416">
+              <inertial pos="6.50176670325e-06 2.84501828613e-05 0.0515242101703" mass="8.31372682015" fullinertia="0.0191355192346 0.0100182469097 0.0179431883591 1.55540435455e-07 3.17241145505e-07 -1.11547225614e-05" />
+              <geom name="link4_mesh" type="mesh" mesh="c16a_4" rgba="0.72 0.75 0.79 1" contype="1" conaffinity="1" />
+              <joint name="joint4" type="hinge" axis="0 0 -1" damping="5" armature="0.05" frictionloss="4" range="-1.483529864195 4.625122517784" limited="true" />
+              <body name="link5" pos="0 0.0738 0.057" euler="1.5708 0 0">
+                <inertial pos="-6.92495234433e-06 -3.12525605653e-06 -0.0515254760379" mass="8.31603227656" fullinertia="0.019157206491 0.0100128626777 0.0179642917236 -2.83202934014e-07 4.27186848687e-07 9.07663155426e-06" />
+                <geom name="link5_mesh" type="mesh" mesh="c16a_5" rgba="0.72 0.75 0.79 1" contype="1" conaffinity="1" />
+                <joint name="joint5" type="hinge" axis="0 0 -1" damping="5" armature="0.05" frictionloss="4" range="-6.283185307179 6.283185307179" limited="true" />
+                <body name="link6" pos="0 0.0738 -0.057" euler="-1.5708 0 0">
+                  <inertial pos="1.44604180852e-08 0.00013423077697 0.0189327850856" mass="1.92416514197" fullinertia="0.00120427681943 0.00121783787069 0.00191743883679 1.95743889305e-09 1.77375460507e-09 1.15549591269e-06" />
+                  <geom name="link6_mesh" type="mesh" mesh="c16a_6" rgba="0.72 0.75 0.79 1" contype="1" conaffinity="1" />
+                  <joint name="joint6" type="hinge" axis="0 0 1" damping="5" armature="0.05" frictionloss="4" range="-6.283185307179 6.283185307179" limited="true" />
+                  <body name="gripper" pos="0 0 0.0425" euler="1.5708 0 0">
+                    <inertial pos="0 0.009 0" mass="0.6" diaginertia="0.000241 0.000657 0.000449" />
+                    <geom name="gripper_housing_surf" type="mesh" mesh="gripper_housing_surf" rgba="0.12 0.12 0.14 1" contype="0" conaffinity="0" />
+                    <geom name="gripper_bracket_surf" type="mesh" mesh="gripper_bracket_surf" rgba="0.12 0.12 0.14 1" contype="0" conaffinity="0" />
+                    <geom name="gripper_base_00" type="mesh" mesh="gripper_base_00" rgba="0.2 0.22 0.25 1" />
+                    <geom name="gripper_base_01" type="mesh" mesh="gripper_base_01" rgba="0.2 0.22 0.25 1" />
+                    <geom name="gripper_base_22" type="mesh" mesh="gripper_base_22" rgba="0.2 0.22 0.25 1" />
+                    <geom name="gripper_base_23" type="mesh" mesh="gripper_base_23" rgba="0.2 0.22 0.25 1" />
+                    <geom name="gripper_base_24" type="mesh" mesh="gripper_base_24" rgba="0.2 0.22 0.25 1" />
+                    <geom name="gripper_base_25" type="mesh" mesh="gripper_base_25" rgba="0.2 0.22 0.25 1" />
+                    <body name="finger_left">
+                      <inertial pos="-0.05 0.08 0" mass="0.2" diaginertia="0.000267 0.000042 0.000255" />
+                      <joint name="gripper_left" type="slide" axis="1 0 0" range="0 0.0475" limited="true" damping="5" armature="0.05" frictionloss="4" />
+                      <geom name="gripper_left_02" type="mesh" mesh="gripper_left_02" rgba="0.15 0.15 0.15 1" />
+                      <geom name="gripper_left_03" type="mesh" mesh="gripper_left_03" rgba="0.15 0.15 0.15 1" />
+                      <geom name="gripper_left_04" type="mesh" mesh="gripper_left_04" rgba="0.15 0.15 0.15 1" />
+                      <geom name="gripper_left_05" type="mesh" mesh="gripper_left_05" rgba="0.15 0.15 0.15 1" />
+                      <geom name="gripper_left_06" type="mesh" mesh="gripper_left_06" rgba="0.15 0.15 0.15 1" />
+                      <geom name="gripper_left_07" type="mesh" mesh="gripper_left_07" rgba="0.15 0.15 0.15 1" />
+                      <geom name="gripper_left_08" type="mesh" mesh="gripper_left_08" rgba="0.15 0.15 0.15 1" />
+                      <geom name="gripper_left_16" type="mesh" mesh="gripper_left_16" rgba="0.15 0.15 0.15 1" />
+                      <geom name="gripper_left_20" type="mesh" mesh="gripper_left_20" rgba="0.15 0.15 0.15 1" />
+                      <geom name="gripper_left_21" type="mesh" mesh="gripper_left_21" rgba="0.15 0.15 0.15 1" />
+                      <geom name="gripper_left_26" type="mesh" mesh="gripper_left_26" rgba="0.15 0.15 0.15 1" />
+                      <geom name="gripper_left_27" type="mesh" mesh="gripper_left_27" rgba="0.15 0.15 0.15 1" />
+                    </body>
+                    <body name="finger_right">
+                      <inertial pos="0.05 0.08 0" mass="0.2" diaginertia="0.000267 0.000042 0.000255" />
+                      <joint name="gripper_right" type="slide" axis="-1 0 0" range="0 0.0475" limited="true" damping="5" armature="0.05" frictionloss="4" />
+                      <geom name="gripper_right_09" type="mesh" mesh="gripper_right_09" rgba="0.15 0.15 0.15 1" />
+                      <geom name="gripper_right_10" type="mesh" mesh="gripper_right_10" rgba="0.15 0.15 0.15 1" />
+                      <geom name="gripper_right_11" type="mesh" mesh="gripper_right_11" rgba="0.15 0.15 0.15 1" />
+                      <geom name="gripper_right_12" type="mesh" mesh="gripper_right_12" rgba="0.15 0.15 0.15 1" />
+                      <geom name="gripper_right_13" type="mesh" mesh="gripper_right_13" rgba="0.15 0.15 0.15 1" />
+                      <geom name="gripper_right_14" type="mesh" mesh="gripper_right_14" rgba="0.15 0.15 0.15 1" />
+                      <geom name="gripper_right_15" type="mesh" mesh="gripper_right_15" rgba="0.15 0.15 0.15 1" />
+                      <geom name="gripper_right_17" type="mesh" mesh="gripper_right_17" rgba="0.15 0.15 0.15 1" />
+                      <geom name="gripper_right_18" type="mesh" mesh="gripper_right_18" rgba="0.15 0.15 0.15 1" />
+                      <geom name="gripper_right_19" type="mesh" mesh="gripper_right_19" rgba="0.15 0.15 0.15 1" />
+                      <geom name="gripper_right_28" type="mesh" mesh="gripper_right_28" rgba="0.15 0.15 0.15 1" />
+                      <geom name="gripper_right_29" type="mesh" mesh="gripper_right_29" rgba="0.15 0.15 0.15 1" />
+                    </body>
+                  </body>
+                </body>
+              </body>
+            </body>
+          </body>
+        </body>
+      </body>
+    </body>
+  </worldbody>
+  <contact>
+    <exclude body1="finger_left" body2="finger_right" />
+  </contact>
+  <actuator>
+    <position name="act_joint1" joint="joint1" kp="3000" kv="300" ctrlrange="-6.28318530718 6.28318530718" />
+    <position name="act_joint2" joint="joint2" kp="3000" kv="300" ctrlrange="-1.4835298642 4.62512251778" />
+    <position name="act_joint3" joint="joint3" kp="3000" kv="300" ctrlrange="-2.87979326579 2.87979326579" />
+    <position name="act_joint4" joint="joint4" kp="3000" kv="300" ctrlrange="-1.4835298642 4.62512251778" />
+    <position name="act_joint5" joint="joint5" kp="3000" kv="300" ctrlrange="-6.28318530718 6.28318530718" />
+    <position name="act_joint6" joint="joint6" kp="3000" kv="300" ctrlrange="-6.28318530718 6.28318530718" />
+
+    <position name="act_gripper_left" joint="gripper_left" kp="3370" kv="1500" forcerange="-160 160" ctrlrange="0 0.0475" />
+    <position name="act_gripper_right" joint="gripper_right" kp="3370" kv="1500" forcerange="-160 160" ctrlrange="0 0.0475" />
+  </actuator>
+  <keyframe>
+    <key name="zero" qpos="0 0 0 0 0 0 0 0" ctrl="0 0 0 0 0 0 0 0" />
+  </keyframe>
+</mujoco>
